@@ -338,7 +338,7 @@ const ProductionSetupChecklist = ({ status }: { status: SetupStatus }) => {
             {!status.database.connected ? (
               <>
                 <p className="text-muted-foreground">
-                  Add DATABASE_URL in Railway variables. Options:
+                  Add POSTGRES_URL in Railway variables. Options:
                 </p>
                 <ul className="list-disc space-y-1 pl-4 text-muted-foreground text-xs">
                   <li>
@@ -376,7 +376,7 @@ const ProductionSetupChecklist = ({ status }: { status: SetupStatus }) => {
                 </p>
                 <Code>
                   # Create packages/backend/.env.prod with production
-                  DATABASE_URL
+                  POSTGRES_URL
                   <br />
                   bun --filter @starter/backend db:migrate:prod
                 </Code>

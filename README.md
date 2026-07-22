@@ -131,7 +131,7 @@ After deleting example code:
 1. Click **Deploy on Railway** button (or use the Railway template)
 2. Wait for deployment to complete
 3. Generate a public domain: Service Settings > Networking > Generate Domain
-4. Add your `DATABASE_URL` in Railway variables, then redeploy
+4. Add your `POSTGRES_URL` in Railway variables, then redeploy
 5. Run migrations (see below)
 
 Railway automatically configures `BETTER_AUTH_SECRET`, `BASE_URL`, `BETTER_AUTH_URL`, and `TRUSTED_ORIGINS` when you generate the public URL.
@@ -150,7 +150,7 @@ You'll need a PostgreSQL database:
 1. **Run migrations** against your production database:
    ```bash
    cp packages/backend/.env packages/backend/.env.prod
-   # Edit .env.prod with your production DATABASE_URL
+   # Edit .env.prod with your production POSTGRES_URL
    bun --filter @starter/backend db:migrate:prod
    ```
 
@@ -166,7 +166,7 @@ You'll need a PostgreSQL database:
 
 | Variable | Auto-configured | Description |
 |----------|-----------------|-------------|
-| `DATABASE_URL` | No | PostgreSQL connection string (you provide this) |
+| `POSTGRES_URL` | No | Supabase PostgreSQL connection string |
 | `BETTER_AUTH_SECRET` | Yes | Auto-generated on deploy |
 | `BASE_URL` | Yes | Set when you generate public domain |
 | `BETTER_AUTH_URL` | Yes | Set when you generate public domain |

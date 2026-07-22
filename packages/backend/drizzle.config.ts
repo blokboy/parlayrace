@@ -1,19 +1,18 @@
 import { config } from 'dotenv';
 import { defineConfig } from 'drizzle-kit';
 
-// Load .env if DATABASE_URL not already set
-// Tries: local .env first (for db commands), then falls back to web app's .env
-if (!process.env.DATABASE_URL) {
-  config(); // ./packages/backend/.env
-  if (!process.env.DATABASE_URL) {
-    config({ path: '../../apps/web/.env' }); // fallback to web app env
+if (!process.env.POSTGRES_URL_NON_POOLING && !process.env.POSTGRES_URL) {
+  config();
+  if (!process.env.POSTGRES_URL_NON_POOLING && !process.env.POSTGRES_URL) {
+    config({ path: '../../apps/web/.env.local' });
   }
 }
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl =
+  process.env.POSTGRES_URL_NON_POOLING ?? process.env.POSTGRES_URL;
 
 if (!databaseUrl) {
-  throw new Error('DATABASE_URL is not defined in the environment variables.');
+  throw new Error('Supabase Postgres connection string is not defined');
 }
 
 export default defineConfig({
