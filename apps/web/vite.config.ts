@@ -17,7 +17,7 @@ export default defineConfig({
   plugins: [
     devtools(),
     tanstackStart(),
-    nitro({}),
+    nitro({ preset: 'vercel' }),
     viteReact(),
     babel({
       presets: [

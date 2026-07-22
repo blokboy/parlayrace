@@ -3,11 +3,16 @@ import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import * as schema from './schema.ts';
 
-if (!process.env.DATABASE_URL) {
-  throw 'Missing DATABASE_URL, run pnpm --filter @starter/backend db:start or get the connection string';
+const databaseUrl =
+  process.env.POSTGRES_URL ??
+  process.env.POSTGRES_PRISMA_URL ??
+  process.env.POSTGRES_URL_NON_POOLING;
+
+if (!databaseUrl) {
+  throw new Error('Missing Supabase Postgres connection string');
 }
 
-const client = postgres(process.env.DATABASE_URL);
+const client = postgres(databaseUrl);
 
 export const db = drizzle({
   client,

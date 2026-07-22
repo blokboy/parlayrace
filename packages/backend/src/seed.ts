@@ -11,7 +11,7 @@ const envPaths = [
 ];
 
 for (const envPath of envPaths) {
-  if (process.env.DATABASE_URL) {
+  if (process.env.POSTGRES_URL) {
     break;
   }
 

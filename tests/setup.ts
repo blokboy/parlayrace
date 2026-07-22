@@ -1,5 +1,5 @@
-if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL =
+if (!process.env.POSTGRES_URL) {
+  process.env.POSTGRES_URL =
     'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
 }
 
